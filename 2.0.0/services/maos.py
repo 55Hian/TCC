@@ -16,7 +16,11 @@ class DetectorMaos:
         self.mp = mp
         options = mp.tasks.vision.HandLandmarkerOptions(
             base_options=mp.tasks.BaseOptions(model_asset_path=str(HAND_MODEL)),
-            running_mode=mp.tasks.vision.RunningMode.VIDEO, num_hands=2,
+            running_mode=mp.tasks.vision.RunningMode.VIDEO,
+            num_hands=2,
+            min_hand_detection_confidence=0.3,
+            min_hand_presence_confidence=0.3,
+            min_tracking_confidence=0.3,
         )
         self.detector = mp.tasks.vision.HandLandmarker.create_from_options(options)
         self.ultimo_tempo = -1

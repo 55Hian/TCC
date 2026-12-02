@@ -1,5 +1,5 @@
 import { api, addCell, formatTime, showToast, elements } from "../api.js";
-const { productForm, productCancel, productReload, productFormTitle, productSave, productMessage, productName, productClass, productWeight, productDescription, productActive, productRows } = elements("productForm", "productCancel", "productReload", "productFormTitle", "productSave", "productMessage", "productName", "productClass", "productWeight", "productDescription", "productActive", "productRows");
+const { productForm, productCancel, productReload, productFormTitle, productSave, productMessage, productName, productClass, productEan, productWeight, productDescription, productActive, productRows } = elements("productForm", "productCancel", "productReload", "productFormTitle", "productSave", "productMessage", "productName", "productClass", "productEan", "productWeight", "productDescription", "productActive", "productRows");
 
 let products = [];
 let editingId = null;
@@ -24,7 +24,8 @@ async function saveProduct(event) {
   event.preventDefault();
   const data = {
     nome: productName.value.trim(), classe_modelo: productClass.value.trim(),
-    peso: Number(productWeight.value), descricao: productDescription.value.trim(), ativo: productActive.checked,
+    codigo_ean: productEan.value.trim(), peso: Number(productWeight.value),
+    descricao: productDescription.value.trim(), ativo: productActive.checked,
   };
   try {
     await api(`/api/produtos${editingId == null ? "" : `/${editingId}`}`, {
@@ -39,19 +40,20 @@ function renderProducts() {
   productRows.replaceChildren();
   if (!products.length) {
     const row = document.createElement("tr");
-    addCell(row, "Nenhum produto cadastrado.", "muted-cell").colSpan = 9;
+    addCell(row, "Nenhum produto cadastrado.", "muted-cell").colSpan = 10;
     productRows.append(row); return;
   }
   for (const product of products) {
     const row = document.createElement("tr");
-    addCell(row, product.id); addCell(row, product.nome); addCell(row, product.classe_modelo); addCell(row, product.peso);
+    addCell(row, product.id); addCell(row, product.nome); addCell(row, product.classe_modelo);
+    addCell(row, product.codigo_ean || "—"); addCell(row, product.peso);
     addCell(row, product.descricao);
     addCell(row, product.ativo ? "Sim" : "Não"); addCell(row, formatTime(product.criado_em)); addCell(row, formatTime(product.atualizado_em));
     const actions = document.createElement("td"); actions.className = "row-actions";
     const edit = document.createElement("button"); edit.className = "text-button"; edit.textContent = "Editar";
     edit.addEventListener("click", () => {
       editingId = product.id; productName.value = product.nome; productClass.value = product.classe_modelo;
-      productWeight.value = product.peso ?? "";
+      productEan.value = product.codigo_ean || ""; productWeight.value = product.peso ?? "";
       productDescription.value = product.descricao; productActive.checked = product.ativo;
       productFormTitle.textContent = `Editar produto #${product.id}`; productSave.textContent = "Salvar alterações";
       productCancel.hidden = false; productName.focus();

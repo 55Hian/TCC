@@ -1,12 +1,15 @@
 ﻿"""Recebe variacao de peso e grava com horario gerado pela API."""
+import logging
 from datetime import datetime, timezone
 
 import psycopg
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from services.database import listar_variacoes, salvar_variacao
+from services.camera_secundaria import camera_secundaria
+from services.database import listar_variacoes, marcar_video_variacao_agendado, salvar_variacao
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/balanca", tags=["balanca"])
 
 
@@ -21,6 +24,13 @@ def receber_variacao(leitura: LeituraPeso):
         registro = salvar_variacao(leitura.variacao_peso, momento)
     except psycopg.Error as erro:
         raise HTTPException(status_code=503, detail="Banco indisponivel; variacao nao foi gravada") from erro
+    try:
+        camera_secundaria.agendar_gravacao_variacao(registro["id"], momento)
+        marcar_video_variacao_agendado(registro["id"])
+    except (RuntimeError, ValueError) as erro:
+        logger.info("Clipe da variacao %s aguardando buffer da camera: %s", registro["id"], erro)
+    except Exception:
+        logger.exception("Falha ao agendar clipe da variacao %s", registro["id"])
     timestamp = registro["momento"]
     if timestamp.tzinfo is None:
         timestamp = timestamp.replace(tzinfo=timezone.utc)

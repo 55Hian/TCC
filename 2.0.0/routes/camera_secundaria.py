@@ -8,7 +8,15 @@ from pydantic import BaseModel, Field, field_validator
 
 from config import VIDEO_DIR
 from services.camera_secundaria import camera_secundaria
-from services.database import caminho_video_evento, status_video_evento
+from services.database import (
+    caminho_frame_ambiente_variacao,
+    caminho_frame_gondola_variacao,
+    caminho_rosto_evento,
+    caminho_rosto_variacao,
+    caminho_video_evento,
+    caminho_video_variacao,
+    status_video_evento,
+)
 
 router = APIRouter(prefix="/api/camera-secundaria", tags=["camera-secundaria"])
 
@@ -57,13 +65,41 @@ def status_gravacao(id_evento: int):
     }
 
 
-@router.get("/gravacoes/{id_evento}/arquivo")
-def arquivo_gravacao(id_evento: int):
-    caminho = caminho_video_evento(id_evento)
+def _servir_arquivo_seguro(caminho, media_type, msg_ausente):
     if not caminho:
-        raise HTTPException(status_code=404, detail="Video ainda nao foi salvo")
+        raise HTTPException(status_code=404, detail=msg_ausente)
     arquivo = Path(caminho).resolve()
     pasta = VIDEO_DIR.resolve()
     if not arquivo.is_relative_to(pasta) or not arquivo.is_file():
-        raise HTTPException(status_code=404, detail="Arquivo de video nao encontrado")
-    return FileResponse(arquivo, media_type="video/mp4")
+        raise HTTPException(status_code=404, detail="Arquivo nao encontrado")
+    return FileResponse(arquivo, media_type=media_type)
+
+
+@router.get("/gravacoes/{id_evento}/arquivo")
+def arquivo_gravacao(id_evento: int):
+    return _servir_arquivo_seguro(caminho_video_evento(id_evento), "video/mp4", "Video ainda nao foi salvo")
+
+
+@router.get("/gravacoes/{id_evento}/rosto")
+def rosto_gravacao(id_evento: int):
+    return _servir_arquivo_seguro(caminho_rosto_evento(id_evento), "image/jpeg", "Nenhum rosto detectado para este evento")
+
+
+@router.get("/variacoes/{id_variacao}/arquivo")
+def arquivo_variacao(id_variacao: int):
+    return _servir_arquivo_seguro(caminho_video_variacao(id_variacao), "video/mp4", "Video ainda nao foi salvo")
+
+
+@router.get("/variacoes/{id_variacao}/rosto")
+def rosto_variacao(id_variacao: int):
+    return _servir_arquivo_seguro(caminho_rosto_variacao(id_variacao), "image/jpeg", "Nenhum rosto detectado para esta variacao")
+
+
+@router.get("/variacoes/{id_variacao}/gondola")
+def gondola_variacao(id_variacao: int):
+    return _servir_arquivo_seguro(caminho_frame_gondola_variacao(id_variacao), "image/jpeg", "Snapshot da gondola indisponivel")
+
+
+@router.get("/variacoes/{id_variacao}/ambiente")
+def ambiente_variacao(id_variacao: int):
+    return _servir_arquivo_seguro(caminho_frame_ambiente_variacao(id_variacao), "image/jpeg", "Snapshot da camera ambiente indisponivel")

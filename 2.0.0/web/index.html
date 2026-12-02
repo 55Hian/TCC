@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f3">
   <title>Inventário · Controle</title>
-  <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/app.js"></script>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <script type="module" src="/app.js?v=7"></script>
 </head>
 <body>
   <header class="topbar">
@@ -41,8 +41,8 @@
           <div class="dashboard-actions"><a class="button button-secondary" href="#monitoramento-gondola">Abrir monitoramento gôndola</a><span id="dashboardModel">Modelo ativo: —</span></div>
         </section>
         <section class="card dashboard-table-card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">ÚLTIMOS REGISTROS</p><h2>Interações da câmera</h2></div><a class="text-button" href="#dados">Todos</a></div><div class="table-scroll"><table><thead><tr><th>Horário</th><th>Produto</th><th>ID</th></tr></thead><tbody id="dashboardEvents"><tr><td colspan="3" class="muted-cell">Carregando…</td></tr></tbody></table></div></section>
-        <section class="card dashboard-table-card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">ÚLTIMAS LEITURAS</p><h2>Variações da balança</h2></div><a class="text-button" href="#dados">Todas</a></div><div class="table-scroll"><table><thead><tr><th>Horário</th><th>Variação</th><th>ID</th></tr></thead><tbody id="dashboardScale"><tr><td colspan="3" class="muted-cell">Carregando…</td></tr></tbody></table></div></section>
-        <section class="card dashboard-table-card dashboard-correlation-card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">CÂMERA + BALANÇA</p><h2>Correlações de retirada</h2></div><a class="text-button" href="#dados">Todas</a></div><div class="table-scroll"><table><thead><tr><th>Retirada</th><th>Produto</th><th>Peso</th><th>Vídeo</th></tr></thead><tbody id="dashboardCorrelations"><tr><td colspan="4" class="muted-cell">Carregando…</td></tr></tbody></table></div></section>
+        <section class="card dashboard-table-card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">ÚLTIMAS LEITURAS</p><h2>Variações da balança</h2></div><a class="text-button" href="#dados">Todas</a></div><div class="table-scroll"><table><thead><tr><th>Horário</th><th>Variação</th><th>Clipe</th><th>ID</th></tr></thead><tbody id="dashboardScale"><tr><td colspan="4" class="muted-cell">Carregando…</td></tr></tbody></table></div></section>
+        <section class="card dashboard-table-card dashboard-correlation-card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">EVENTOS REGISTRADOS</p><h2>Movimentações e evidências</h2></div><div class="efficiency-strip" id="factEfficiency"></div><a class="text-button" href="#dados">Todas</a></div><div class="table-scroll"><table><thead><tr><th>Data</th><th>Hora</th><th>Tipo</th><th>Peso</th><th>Código EAN</th><th>Produtos</th><th>QTD</th><th>Eficiência</th><th>Rosto</th><th>Gôndola</th><th>Ambiente</th><th>Vídeo</th></tr></thead><tbody id="dashboardCorrelations"><tr><td colspan="12" class="muted-cell">Carregando…</td></tr></tbody></table></div></section>
       </div>
       <p class="dashboard-updated" id="dashboardUpdated">Atualizando dados…</p>
     </section>
@@ -90,13 +90,20 @@
     <section class="view" id="view-produtos">
       <div class="section-intro"><div><h2>Catálogo de produtos</h2><p>Cadastre o nome apresentado e a classe usada pelo modelo YOLO.</p></div></div>
       <section class="card"><div class="card-heading compact-heading"><div class="heading-icon green-icon">＋</div><div class="heading-copy"><p class="eyebrow">CATÁLOGO</p><h2 id="productFormTitle">Novo produto</h2></div></div>
-        <form id="productForm" class="form-grid"><label>Nome<input id="productName" maxlength="120" required placeholder="Ex.: Chá"></label><label>Classe do modelo<input id="productClass" maxlength="100" required placeholder="Ex.: cha"></label><label>Peso unitário<input id="productWeight" type="number" min="0.001" step="any" required placeholder="Ex.: 0.125"></label><p class="field-help">Use a mesma unidade que a balança envia em `variacao_peso`.</p><p class="field-help wide-field">A classe precisa corresponder exatamente ao nome aprendido pelo modelo YOLO; ela associa as interações ao produto.</p><label class="wide-field">Descrição<textarea id="productDescription" maxlength="2000" rows="2"></textarea></label><label class="check-field"><input id="productActive" type="checkbox" checked> Ativo</label><div class="form-actions"><button class="button button-primary" id="productSave">Cadastrar produto</button><button class="button button-secondary" id="productCancel" type="button" hidden>Cancelar edição</button></div></form><p class="inline-result" id="productMessage" aria-live="polite"></p>
+        <form id="productForm" class="form-grid"><label>Nome<input id="productName" maxlength="120" required placeholder="Ex.: Chá"></label><label>Classe do modelo<input id="productClass" maxlength="100" required placeholder="Ex.: cha"></label><label>Código EAN<input id="productEan" maxlength="32" placeholder="Ex.: 7891048040027"></label><label>Peso unitário<input id="productWeight" type="number" min="0.001" step="any" required placeholder="Ex.: 20"></label><p class="field-help wide-field">Use a mesma unidade que a balança envia em `variacao_peso`. A classe precisa corresponder exatamente ao nome aprendido pelo modelo YOLO.</p><label class="wide-field">Descrição<textarea id="productDescription" maxlength="2000" rows="2"></textarea></label><label class="check-field"><input id="productActive" type="checkbox" checked> Ativo</label><div class="form-actions"><button class="button button-primary" id="productSave">Cadastrar produto</button><button class="button button-secondary" id="productCancel" type="button" hidden>Cancelar edição</button></div></form><p class="inline-result" id="productMessage" aria-live="polite"></p>
       </section>
-      <section class="card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">REGISTROS</p><h2>Produtos cadastrados</h2></div><button class="button button-secondary" id="productReload">Atualizar</button></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Nome</th><th>Classe YOLO</th><th>Peso unitário</th><th>Descrição</th><th>Ativo</th><th>Criado em</th><th>Atualizado em</th><th>Ações</th></tr></thead><tbody id="productRows"></tbody></table></div></section>
+      <section class="card"><div class="card-heading compact-heading"><div class="heading-copy"><p class="eyebrow">REGISTROS</p><h2>Produtos cadastrados</h2></div><button class="button button-secondary" id="productReload">Atualizar</button></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>Nome</th><th>Classe YOLO</th><th>Código EAN</th><th>Peso unitário</th><th>Descrição</th><th>Ativo</th><th>Criado em</th><th>Atualizado em</th><th>Ações</th></tr></thead><tbody id="productRows"></tbody></table></div></section>
     </section>
 
     <footer class="page-footer"><span>INVENTÁRIO <b>·</b> 2.0.0</span><span>Processamento local · Dados em <code>data/</code></span></footer>
   </main>
+  <dialog class="media-dialog" id="mediaModal">
+    <div class="media-dialog-head">
+      <strong id="mediaModalTitle">Evidência</strong>
+      <button class="button button-secondary" id="mediaModalClose" type="button">Fechar</button>
+    </div>
+    <div class="media-dialog-body" id="mediaModalBody"></div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

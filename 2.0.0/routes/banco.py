@@ -34,18 +34,35 @@ TABELAS = {
         campo("metodo", "Metodo"), campo("interpretacao", "Interpretacao"), campo("data_inc", "Data", "timestamp"),
         campo("video_path", "Caminho do video"), campo("video_status", "Status do video", padrao="nao_solicitado")]},
     "variacoes-balanca": {"tabela": "variacao_balanca", "chave": "id_variacao", "rotulo": "Variacoes da balanca", "campos": [
-        campo("variacao_peso", "Variacao de peso", "number", True), campo("momento", "Timestamp", "timestamp")]},
-    "correlacoes": {"tabela": "correlacao_retirada", "chave": "id_retirada", "rotulo": "Correlacoes de retirada", "campos": [
+        campo("data_mov", "Data", editavel=False), campo("hora_mov", "Hora", editavel=False),
+        campo("tipo_movimento", "Tipo", editavel=False),
+        campo("variacao_peso", "Variacao de peso", "number", True), campo("momento", "Timestamp", "timestamp"),
+        campo("video_status", "Status do video", padrao="nao_solicitado", editavel=False),
+        campo("video_path", "Video", editavel=False), campo("rosto_path", "Rosto", editavel=False),
+        campo("frame_gondola_path", "Snapshot gondola", editavel=False),
+        campo("frame_ambiente_path", "Snapshot ambiente", editavel=False)]},
+    "correlacoes": {"tabela": "correlacao_retirada", "chave": "id_retirada", "rotulo": "Correlacoes de movimentacao", "campos": [
         campo("id_event", "ID do evento", "integer", True), campo("id_variacao", "ID da variacao", "integer", True),
         campo("id_produto", "ID do produto", "integer"), campo("nome_produto", "Nome do produto"),
+        campo("codigo_ean", "Codigo EAN"),
         campo("peso_produto", "Peso do produto", "number"),
+        campo("quantidade", "Quantidade", "integer", padrao=1),
         campo("timestamp_camera", "Timestamp da camera", "datetime"),
         campo("timestamp_balanca", "Timestamp da balanca", "datetime"),
         campo("video_path", "Caminho do video", editavel=False),
         campo("video_status", "Estado do video", padrao="nao_solicitado", editavel=False),
-        campo("momento_retirada", "Momento da retirada", "datetime", True),
+        campo("rosto_path", "Rosto", editavel=False),
+        campo("momento_retirada", "Momento da movimentacao", "datetime", True),
         campo("estado", "Estado", obrigatorio=True, padrao="confirmada"),
         campo("criada_em", "Criada em", "datetime", editavel=False)]},
+    "tabela-fato": {"tabela": "vw_tabela_fato", "chave": "id_variacao", "rotulo": "Tabela Fato (View)", "campos": [
+        campo("data_mov", "Data", editavel=False), campo("hora_mov", "Hora", editavel=False),
+        campo("tipo_movimento", "Tipo", editavel=False), campo("variacao_peso", "Peso", "number", editavel=False),
+        campo("codigo_ean", "Codigo EAN", editavel=False), campo("nome_produto", "Produto", editavel=False),
+        campo("quantidade", "QTD", "integer", editavel=False),
+        campo("classificacao", "Eficiencia", editavel=False),
+        campo("rosto_path", "Rosto", editavel=False), campo("frame_gondola_path", "Gondola", editavel=False),
+        campo("frame_ambiente_path", "Ambiente", editavel=False), campo("video_path", "Video", editavel=False)]},
 }
 
 

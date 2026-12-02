@@ -13,6 +13,7 @@ router = APIRouter(prefix="/api/produtos", tags=["produtos"])
 class ProdutoEntrada(BaseModel):
     nome: str = Field(min_length=1, max_length=120)
     classe_modelo: str = Field(min_length=1, max_length=100)
+    codigo_ean: str = Field(default="", max_length=32)
     peso: float = Field(gt=0, description="Peso unitario na mesma unidade recebida da balanca")
     descricao: str = Field(default="", max_length=2000)
     ativo: bool = True
@@ -37,6 +38,7 @@ def criar(entrada: ProdutoEntrada):
     dados = entrada.model_dump()
     dados["nome"] = dados["nome"].strip()
     dados["classe_modelo"] = dados["classe_modelo"].strip()
+    dados["codigo_ean"] = dados["codigo_ean"].strip()
     if not dados["nome"] or not dados["classe_modelo"]:
         raise HTTPException(status_code=422, detail="Nome e classe do modelo sao obrigatorios")
     return _salvar(criar_produto, dados)
@@ -47,6 +49,7 @@ def atualizar(id_produto: int, entrada: ProdutoEntrada):
     dados = entrada.model_dump()
     dados["nome"] = dados["nome"].strip()
     dados["classe_modelo"] = dados["classe_modelo"].strip()
+    dados["codigo_ean"] = dados["codigo_ean"].strip()
     if not dados["nome"] or not dados["classe_modelo"]:
         raise HTTPException(status_code=422, detail="Nome e classe do modelo sao obrigatorios")
     produto = _salvar(atualizar_produto, id_produto, dados)

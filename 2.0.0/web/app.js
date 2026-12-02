@@ -1,10 +1,10 @@
 ﻿import { api, showToast } from "./api.js";
-import { init as initHome, refresh as refreshHome, leave as leaveHome } from "./screens/home.js";
+import { init as initHome, refresh as refreshHome, leave as leaveHome } from "./screens/home.js?v=7";
 import { init as initEnvironment, refresh as refreshEnvironment } from "./screens/environment.js";
 import { init as initTraining, refresh as refreshTraining } from "./screens/training.js";
 import { init as initMonitoring, refresh as refreshMonitoring, leave as leaveMonitoring } from "./screens/monitoring.js";
 import { init as initDatabase, refresh as refreshDatabase } from "./screens/database.js";
-import { init as initProducts, refresh as refreshProducts } from "./screens/products.js";
+import { init as initProducts, refresh as refreshProducts } from "./screens/products.js?v=7";
 
 const pages = {
   inicio: { title: "Início", description: "Resumo ao vivo das interações, da balança, das correlações e da inferência YOLO.", refresh: refreshHome, leave: leaveHome },

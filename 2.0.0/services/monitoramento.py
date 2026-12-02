@@ -9,6 +9,7 @@ import cv2
 
 from config import CAMERA_URL
 from services.camera import UltimoQuadro, decodificar
+from services.camera_secundaria import camera_secundaria
 from services.api_client import enviar_evento_camera
 from services.interacoes import ConfirmadorInteracoes
 from services.maos import DetectorMaos
@@ -93,6 +94,7 @@ class Monitoramento:
             self._cond_quadro.notify_all()
 
     def _publicar_evento(self, evento):
+        log.info("Interacao detectada: produto=%s metodo=%s", evento.get("produto"), evento.get("metodo"))
         try:
             self._fila_eventos.put_nowait(evento)
         except queue.Full:
@@ -115,7 +117,8 @@ class Monitoramento:
                 continue
             for tentativa in range(1, 4):
                 try:
-                    enviar_evento_camera(evento)
+                    salvo = enviar_evento_camera(evento)
+                    log.info("Evento gravado na API: id=%s produto=%s", salvo.get("id"), salvo.get("produto"))
                     break
                 except Exception as erro:
                     log.warning("Falha ao enviar evento (tentativa %s/3): %s", tentativa, erro)
@@ -160,16 +163,18 @@ class Monitoramento:
                     continue
                 t_decod = time.perf_counter()
                 agora = time.monotonic()
-                deteccoes_produto = produtos.detectar(frame)
+                deteccoes_produto, maos_yolo = produtos.detectar_com_maos(frame)
                 t_yolo = time.perf_counter()
                 deteccoes_mao = maos.detectar(frame, agora)
                 t_maos = time.perf_counter()
-                for evento in interacoes.atualizar(deteccoes_mao, deteccoes_produto, agora):
+                for evento in interacoes.atualizar(deteccoes_mao, deteccoes_produto, agora, maos_yolo=maos_yolo):
                     self._publicar_evento(evento)
                 ok, jpg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, QUALIDADE_JPEG_SAIDA])
                 fim = time.perf_counter()
                 if ok:
-                    self._publicar_quadro(jpg.tobytes())
+                    dados_jpg = jpg.tobytes()
+                    self._publicar_quadro(dados_jpg)
+                    camera_secundaria.registrar_frame_gondola(dados_jpg)
                 self.status, self.erro = "rodando", None
                 medidor.registrar(fim, {
                     "decodificacao": (t_decod - inicio) * 1000,

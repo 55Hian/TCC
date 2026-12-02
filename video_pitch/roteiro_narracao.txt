@@ -1,0 +1,27 @@
+ROTEIRO STORYTELLING — INVENTÁRIO 2.0 (44 segundos · Clipchamp Francisca 1.0x / 1.05x)
+======================================================================================
+Estrutura: Gancho → Conflito → Virada → História em Ação → Prova Real → 2º Caso (EPIs) → Valor → Fechamento
+
+[00:00 – 00:07.5] Cena 1 — Gancho (7,5 s disponíveis)
+"Três da manhã. Ninguém no caixa. E mais um produto some da prateleira."
+
+[00:07.5 – 00:13.0] Cena 2 — O Conflito do Gestor (5,5 s disponíveis)
+"No fim do mês, a conta não fecha. E etiquetar cada item custa caro demais."
+
+[00:13.0 – 00:16.5] Cena 3 — A Virada (3,5 s disponíveis)
+"É aí que entra o Inventário dois ponto zero."
+
+[00:16.5 – 00:23.0] Cena 4 — A História em Ação (6,5 s disponíveis)
+"Quando alguém pega um item, visão e peso confirmam juntos — e salvam o vídeo na hora."
+
+[00:23.0 – 00:29.0] Cena 5 — Prova Real na Tela do Gestor (6,0 s disponíveis)
+"No painel, o gestor vê o que saiu, quantas unidades e o clipe de vinte segundos."
+
+[00:29.0 – 00:35.0] Cena 6 — 2º Caso: Indústria e EPIs (6,0 s disponíveis)
+"Na indústria, a mesma prateleira controla EPIs automaticamente, sem planilhas nem R F I D."
+
+[00:35.0 – 00:39.5] Cena 7 — Entrega de Valor & LGPD (4,5 s disponíveis)
+"Custo acessível, cem por cento local e em conformidade com a L G P D."
+
+[00:39.5 – 00:44.0] Cena 8 — Fechamento (4,5 s disponíveis)
+"Inventário dois ponto zero. O estoque muda. Você tem a prova."

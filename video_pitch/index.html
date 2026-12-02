@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventário 2.0 — Vídeo Pitch (Storytelling)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f8;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --emerald: #15803d;
+      --emerald-bright: #16a34a;
+      --emerald-soft: #dcfce7;
+      --emerald-border: #86efac;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --danger-border: #fca5a5;
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.11), 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0f14;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    #viewport {
+      width: 100vw;
+      height: 56.25vw;
+      max-height: 100vh;
+      max-width: 177.78vh;
+      position: relative;
+      background: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+    }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .scene.active { opacity: 1; pointer-events: auto; }
+
+    /* ==================== SCENE 1: HOOK + 3D INTRO ==================== */
+    #s1 { background: #f2f2f2; }
+    #introVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .s1-copy {
+      position: absolute;
+      left: 120px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .s1-line {
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s var(--spring), transform 0.6s var(--spring);
+      position: absolute;
+      left: 0;
+      top: -100px;
+      width: 720px;
+    }
+    .s1-line.show { opacity: 1; transform: translateY(0); }
+    .s1-line.hide { opacity: 0; transform: translateY(-20px); }
+    .s1-line .accent { color: var(--emerald); }
+    .s1-line .alert { color: var(--danger); }
+
+    /* ==================== SCENE 2: CONFLICT (PAIN POINT) ==================== */
+    #s2 { background: var(--bg); }
+    .pain-card {
+      width: 1500px;
+      background: var(--white);
+      border-radius: 40px;
+      padding: 52px 58px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(45px) scale(0.95);
+      transition: all 0.7s var(--spring);
+    }
+    .pain-card.show { opacity: 1; transform: translateY(0) scale(1); }
+    .pain-photo {
+      width: 100%;
+      height: 460px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+    .pain-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pain-tag-float {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: rgba(15, 23, 42, 0.82);
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .pain-eyebrow {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--danger);
+      margin-bottom: 14px;
+    }
+    .pain-title {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+    .pain-list { display: flex; flex-direction: column; gap: 18px; }
+    .pain-pill {
+      background: var(--danger-soft);
+      border: 2px solid var(--danger-border);
+      color: #991b1b;
+      font-size: 27px;
+      font-weight: 700;
+      padding: 18px 28px;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateX(30px);
+      transition: all 0.55s var(--bounce);
+    }
+    .pain-pill.show { opacity: 1; transform: translateX(0); }
+
+    /* ==================== SCENE 3: BRAND TURN ==================== */
+    #s3 { background: var(--bg); flex-direction: column; }
+    .s3-pre {
+      font-size: 66px;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: -0.025em;
+      position: absolute;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: all 0.5s var(--spring);
+    }
+    .s3-pre.show { opacity: 1; transform: scale(1); }
+    .s3-pre.hide { opacity: 0; transform: scale(1.06); }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      opacity: 0;
+      transform: scale(0.82);
+      transition: all 0.65s var(--bounce);
+    }
+    .brand-lockup.show { opacity: 1; transform: scale(1); }
+    .brand-icon {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .brand-icon span { border-radius: 18px; display: block; }
+    .brand-icon span:nth-child(1) { background: #15803d; }
+    .brand-icon span:nth-child(2) { background: #22c55e; }
+    .brand-icon span:nth-child(3) { background: #0f766e; }
+    .brand-icon span:nth-child(4) { background: #86efac; }
+    .brand-name {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .brand-name em { font-style: normal; color: var(--emerald); margin-left: 10px; }
+
+    /* ==================== SCENE 4: STORY IN ACTION ==================== */
+    #s4 { background: var(--bg); }
+    .action-wrap {
+      width: 1540px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .action-left {
+      background: var(--white);
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      opacity: 0;
+      transform: translateX(-40px) scale(0.95);
+      transition: all 0.7s var(--spring);
+    }
+    .action-left.show { opacity: 1; transform: translateX(0) scale(1); }
+    .action-left img { width: 100%; height: 430px; object-fit: cover; display: block; }
+    .action-left .al-body { padding: 28px 34px; }
+    .action-left h3 { font-size: 34px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .action-left p { font-size: 22px; color: var(--muted); font-weight: 500; }
+
+    .step-stack { display: flex; flex-direction: column; gap: 24px; }
+    .step-item {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 28px 34px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      opacity: 0;
+      transform: translateX(45px) scale(0.94);
+      transition: all 0.6s var(--bounce);
+    }
+    .step-item.show { opacity: 1; transform: translateX(0) scale(1); border-color: var(--emerald-border); }
+    .step-num {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-txt h4 { font-size: 32px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .step-txt p { font-size: 22px; color: var(--muted); font-weight: 600; }
+    .step-txt strong { color: var(--emerald); }
+
+    /* ==================== SCENE 5: REAL SYSTEM PROOF ==================== */
+    #s5 { background: var(--bg); flex-direction: column; gap: 32px; }
+    .s5-header {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.55s var(--spring);
+    }
+    .s5-header.show { opacity: 1; transform: translateY(0); }
+    .s5-header span {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+    .s5-header h2 {
+      font-size: 54px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      margin-top: 8px;
+    }
+    .s5-frame {
+      width: 1580px;
+      background: var(--white);
+      border-radius: 32px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      opacity: 0;
+      transform: translateY(40px) scale(0.94);
+      transition: all 0.75s var(--spring);
+    }
+    .s5-frame.show { opacity: 1; transform: translateY(0) scale(1); }
+    .s5-frame img { width: 100%; border-radius: 18px; display: block; }
+    .s5-badges { display: flex; gap: 20px; justify-content: center; }
+    .s5-badge {
+      background: var(--white);
+      border: 2px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(20px) scale(0.85);
+      transition: all 0.5s var(--bounce);
+    }
+    .s5-badge.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* ==================== SCENE 6: SECOND HERO (EPIs) ==================== */
+    #s6 { background: var(--bg); }
+    .epi-card {
+      width: 1520px;
+      background: var(--white);
+      border-radius: 40px;
+      padding: 52px 58px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 54px;
+      align-items: center;
+      opacity: 0;
+      transform: translateX(60px) scale(0.95);
+      transition: all 0.75s var(--spring);
+    }
+    .epi-card.show { opacity: 1; transform: translateX(0) scale(1); }
+    .epi-eyebrow {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+    .epi-title {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+    .epi-desc {
+      font-size: 26px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+    .epi-pills { display: flex; flex-wrap: wrap; gap: 14px; }
+    .epi-pill {
+      background: var(--emerald-soft);
+      border: 2px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.5s var(--bounce);
+    }
+    .epi-pill.show { opacity: 1; transform: scale(1); }
+    .epi-photo {
+      width: 100%;
+      height: 460px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .epi-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ==================== SCENE 7: VALUE & LGPD ==================== */
+    #s7 { background: var(--bg); flex-direction: column; gap: 28px; }
+    .s7-big {
+      font-size: 138px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: var(--emerald);
+      line-height: 1;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.6s var(--spring);
+    }
+    .s7-big.show { opacity: 1; transform: scale(1); }
+    .s7-sub {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.55s var(--spring);
+    }
+    .s7-sub.show { opacity: 1; transform: translateY(0); }
+    .s7-pill {
+      width: 960px;
+      background: var(--emerald-soft);
+      border: 2.5px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      padding: 22px 36px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(24px) scale(0.92);
+      transition: all 0.55s var(--bounce);
+    }
+    .s7-pill.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* ==================== SCENE 8: CLOSING ==================== */
+    #s8 { background: var(--bg); flex-direction: column; gap: 42px; }
+    .s8-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.6s var(--spring);
+    }
+    .s8-brand.show { opacity: 1; transform: translateY(0); }
+    .s8-brand .brand-icon { width: 58px; height: 58px; gap: 6px; }
+    .s8-brand .brand-icon span { border-radius: 10px; }
+    .s8-brand .brand-name { font-size: 62px; }
+
+    .s8-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 620px);
+      gap: 44px;
+    }
+    .mini-card {
+      background: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      opacity: 0;
+      transform: translateY(36px) scale(0.92);
+      transition: all 0.65s var(--spring);
+    }
+    .mini-card.show { opacity: 1; transform: translateY(0) scale(1); }
+    .mini-card img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .mini-card .mc-b { padding: 24px 30px; }
+    .mini-card h4 { font-size: 30px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+    .mini-card .mc-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .mini-card .mc-bar i { display: block; height: 100%; width: 100%; background: var(--emerald-bright); }
+    .mini-card span { font-size: 21px; color: var(--muted); font-weight: 600; }
+
+    .s8-slogan {
+      font-size: 66px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.65s var(--spring);
+    }
+    .s8-slogan.show { opacity: 1; transform: translateY(0); }
+    .s8-slogan em { font-style: normal; color: var(--emerald); }
+
+    /* ==================== CONTROLS ==================== */
+    #controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 999;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      transition: opacity 0.3s ease;
+    }
+    body.recording #controls { opacity: 0; pointer-events: none; }
+    #controls button {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #controls button:hover { background: rgba(255,255,255,0.22); }
+    #controls button.primary { background: #16a34a; }
+    #controls button.primary:hover { background: #15803d; }
+    #scrubber { width: 220px; accent-color: #22c55e; cursor: pointer; }
+    #timeLabel { font-size: 13px; font-variant-numeric: tabular-nums; color: #cbd5e1; min-width: 82px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <!-- SCENE 1: HOOK + 3D INTRO (0.0 - 7.5s) -->
+      <section id="s1" class="scene active">
+        <video id="introVideo" src="assets/intro_3d.mp4" playsinline preload="auto"></video>
+        <div class="s1-copy">
+          <div id="s1Line1" class="s1-line">Três da manhã.<br/><span class="accent">Ninguém no caixa.</span></div>
+          <div id="s1Line2" class="s1-line">Mais um produto<br/><span class="alert">some da prateleira.</span></div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: THE PAIN / CONFLICT (7.5 - 13.0s) -->
+      <section id="s2" class="scene">
+        <div id="painCard" class="pain-card">
+          <div class="pain-photo">
+            <img src="assets/card_mercadinho.jpg" alt="Mercadinho de condomínio" />
+            <div class="pain-tag-float">Mercadinho de Condomínio</div>
+          </div>
+          <div>
+            <div class="pain-eyebrow">O problema real</div>
+            <div class="pain-title">No fim do mês,<br/>a conta não fecha.</div>
+            <div class="pain-list">
+              <div id="pp1" class="pain-pill">Furtos e saídas sem registro</div>
+              <div id="pp2" class="pain-pill">Câmera sozinha falha com oclusão</div>
+              <div id="pp3" class="pain-pill">Etiquetas RFID custam caro demais</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: BRAND TURN (13.0 - 16.5s) -->
+      <section id="s3" class="scene">
+        <div id="s3Pre" class="s3-pre">É aí que entra o</div>
+        <div id="s3Brand" class="brand-lockup">
+          <div class="brand-icon"><span></span><span></span><span></span><span></span></div>
+          <div class="brand-name">Inventário<em>2.0</em></div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: STORY IN ACTION (16.5 - 23.0s) -->
+      <section id="s4" class="scene">
+        <div class="action-wrap">
+          <div id="actLeft" class="action-left">
+            <img src="assets/card_mercadinho.jpg" alt="Prateleira Inteligente" />
+            <div class="al-body">
+              <h3>A mesma prateleira.</h3>
+              <p>Agora com visão computacional e célula de carga.</p>
+            </div>
+          </div>
+          <div class="step-stack">
+            <div id="st1" class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-txt">
+                <h4>A mão pega o item</h4>
+                <p>Detecção em borda com <strong>YOLO12n (97,57% mAP@50)</strong></p>
+              </div>
+            </div>
+            <div id="st2" class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-txt">
+                <h4>A balança confirma o peso</h4>
+                <p>Precisão de <strong>±0,1 g</strong> · entradas, saídas e múltiplas unidades</p>
+              </div>
+            </div>
+            <div id="st3" class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-txt">
+                <h4>A prova é salva na hora</h4>
+                <p><strong>Código EAN</strong> + <strong>clipe mesclado de 20s</strong> + recorte facial</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: REAL SYSTEM PROOF (23.0 - 29.0s) -->
+      <section id="s5" class="scene">
+        <div id="s5Header" class="s5-header">
+          <span>Na tela do gestor · Sistema Real</span>
+          <h2>Sem achismo. Prova objetiva em 20 segundos.</h2>
+        </div>
+        <div id="s5Frame" class="s5-frame">
+          <img src="assets/tabela_fato.png" alt="Tabela Fato Real" />
+        </div>
+        <div class="s5-badges">
+          <div id="b1" class="s5-badge">Entrada &amp; Saída</div>
+          <div id="b2" class="s5-badge">Código EAN + QTD</div>
+          <div id="b3" class="s5-badge">Clipe 20s H.264</div>
+          <div id="b4" class="s5-badge">Zero Omissão</div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: SECOND HERO — CONTROLE DE EPIs (29.0 - 35.0s) -->
+      <section id="s6" class="scene">
+        <div id="epiCard" class="epi-card">
+          <div>
+            <div class="epi-eyebrow">E na indústria...</div>
+            <div class="epi-title">Controle automático de EPIs e almoxarifado.</div>
+            <div class="epi-desc">O técnico retira múltiplos pares de luvas ou óculos sem preencher planilhas. A balança conta cada unidade na hora.</div>
+            <div class="epi-pills">
+              <div id="ep1" class="epi-pill">Múltiplas unidades por peso</div>
+              <div id="ep2" class="epi-pill">Zero planilhas manuais</div>
+              <div id="ep3" class="epi-pill">Sem etiquetas RFID</div>
+            </div>
+          </div>
+          <div class="epi-photo">
+            <img src="assets/card_epis.jpg" alt="Controle de EPIs" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: VALUE & LGPD (35.0 - 39.5s) -->
+      <section id="s7" class="scene">
+        <div id="s7Big" class="s7-big">R$ 0</div>
+        <div id="s7Sub" class="s7-sub">em etiquetas RFID · 100% processamento local</div>
+        <div id="s7p1" class="s7-pill">Balança como Verdade Física (Ground-Truth)</div>
+        <div id="s7p2" class="s7-pill">Hardware Acessível · Latência ~55 ms</div>
+        <div id="s7p3" class="s7-pill">Conformidade com a LGPD · Sem Biometria Nominal</div>
+      </section>
+
+      <!-- SCENE 8: CLOSING (39.5 - 44.0s) -->
+      <section id="s8" class="scene">
+        <div id="s8Brand" class="s8-brand">
+          <div class="brand-icon"><span></span><span></span><span></span><span></span></div>
+          <div class="brand-name">Inventário<em>2.0</em></div>
+        </div>
+        <div class="s8-grid">
+          <div id="m1" class="mini-card">
+            <img src="assets/card_mercadinho.jpg" alt="Mercadinho Autônomo" />
+            <div class="mc-b">
+              <h4>Mercadinho Autônomo</h4>
+              <div class="mc-bar"><i></i></div>
+              <span>Combate a furtos · EAN + Clipe 20s</span>
+            </div>
+          </div>
+          <div id="m2" class="mini-card">
+            <img src="assets/card_epis.jpg" alt="Controle de EPIs" />
+            <div class="mc-b">
+              <h4>Controle de EPIs · Indústria</h4>
+              <div class="mc-bar"><i></i></div>
+              <span>Múltiplas unidades por peso · Sem RFID</span>
+            </div>
+          </div>
+        </div>
+        <div id="s8Slogan" class="s8-slogan">O estoque muda. <em>Você tem a prova.</em></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="btnPlay" class="primary">▶ Reproduzir</button>
+    <button id="btnRestart">↺ Reiniciar</button>
+    <input id="scrubber" type="range" min="0" max="44" step="0.05" value="0" />
+    <span id="timeLabel">00:00 / 00:44</span>
+    <button id="btnSfx">🔊 SFX</button>
+    <button id="btnRecord">🎬 Tela Cheia (Gravar)</button>
+  </div>
+
+  <script>
+    const DURATION = 44.0;
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    const video = document.getElementById('introVideo');
+    const scrubber = document.getElementById('scrubber');
+    const timeLabel = document.getElementById('timeLabel');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnSfx = document.getElementById('btnSfx');
+
+    function resizeStage() {
+      const rect = viewport.getBoundingClientRect();
+      stage.style.transform = `scale(${rect.width / 1920})`;
+    }
+    window.addEventListener('resize', resizeStage);
+    resizeStage();
+
+    let audioCtx = null;
+    let sfxEnabled = true;
+    const firedCues = new Set();
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playPop(freq = 520, dur = 0.09, gainVal = 0.08) {
+      if (!sfxEnabled) return;
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+    function playChime() {
+      if (!sfxEnabled) return;
+      playPop(587.33, 0.14, 0.07);
+      setTimeout(() => playPop(880, 0.18, 0.06), 75);
+    }
+    function cue(id, fn) {
+      if (!firedCues.has(id)) {
+        firedCues.add(id);
+        fn();
+      }
+    }
+
+    let playing = false;
+    let t = 0;
+    let lastTs = null;
+
+    function setActiveScene(id) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+    }
+    function toggle(elId, cond) {
+      document.getElementById(elId).classList.toggle('show', cond);
+    }
+
+    function render(time) {
+      const mm = String(Math.floor(time / 60)).padStart(2, '0');
+      const ss = String(Math.floor(time % 60)).padStart(2, '0');
+      timeLabel.textContent = `${mm}:${ss} / 00:44`;
+      scrubber.value = time;
+
+      // Scene 1: 0.0 - 7.5s (Hook + 3D Intro)
+      if (time < 7.5) {
+        setActiveScene('s1');
+        if (Math.abs(video.currentTime - Math.min(time, 7.4)) > 0.25) {
+          video.currentTime = Math.min(time, 7.4);
+        }
+        if (playing && video.paused && time < 7.4) video.play().catch(() => {});
+        const l1 = document.getElementById('s1Line1');
+        const l2 = document.getElementById('s1Line2');
+        l1.classList.toggle('show', time >= 0.3 && time < 3.6);
+        l1.classList.toggle('hide', time >= 3.6);
+        l2.classList.toggle('show', time >= 3.8);
+        l2.classList.toggle('hide', false);
+      } else {
+        if (!video.paused) video.pause();
+      }
+
+      // Scene 2: 7.5 - 13.0s (The Pain / Conflict)
+      if (time >= 7.5 && time < 13.0) {
+        setActiveScene('s2');
+        toggle('painCard', time >= 7.65);
+        toggle('pp1', time >= 8.4);
+        toggle('pp2', time >= 9.3);
+        toggle('pp3', time >= 10.2);
+        if (playing && time >= 8.4) cue('s2a', () => playPop(420));
+        if (playing && time >= 9.3) cue('s2b', () => playPop(460));
+        if (playing && time >= 10.2) cue('s2c', () => playPop(500));
+      }
+
+      // Scene 3: 13.0 - 16.5s (Brand Turn)
+      if (time >= 13.0 && time < 16.5) {
+        setActiveScene('s3');
+        const pre = document.getElementById('s3Pre');
+        pre.classList.toggle('show', time >= 13.1 && time < 14.3);
+        pre.classList.toggle('hide', time >= 14.3);
+        toggle('s3Brand', time >= 14.4);
+        if (playing && time >= 13.1) cue('s3a', () => playPop(480));
+        if (playing && time >= 14.4) cue('s3b', () => playChime());
+      }
+
+      // Scene 4: 16.5 - 23.0s (Story in Action)
+      if (time >= 16.5 && time < 23.0) {
+        setActiveScene('s4');
+        toggle('actLeft', time >= 16.65);
+        toggle('st1', time >= 17.3);
+        toggle('st2', time >= 18.8);
+        toggle('st3', time >= 20.3);
+        if (playing && time >= 17.3) cue('s4a', () => playPop(520));
+        if (playing && time >= 18.8) cue('s4b', () => playPop(620));
+        if (playing && time >= 20.3) cue('s4c', () => playChime());
+      }
+
+      // Scene 5: 23.0 - 29.0s (Real System Proof)
+      if (time >= 23.0 && time < 29.0) {
+        setActiveScene('s5');
+        toggle('s5Header', time >= 23.1);
+        toggle('s5Frame', time >= 23.4);
+        toggle('b1', time >= 24.4);
+        toggle('b2', time >= 24.9);
+        toggle('b3', time >= 25.4);
+        toggle('b4', time >= 25.9);
+        if (playing && time >= 23.4) cue('s5a', () => playPop(540));
+        if (playing && time >= 24.4) cue('s5b', () => playPop(660));
+        if (playing && time >= 25.4) cue('s5c', () => playPop(760));
+      }
+
+      // Scene 6: 29.0 - 35.0s (Second Hero: EPIs)
+      if (time >= 29.0 && time < 35.0) {
+        setActiveScene('s6');
+        toggle('epiCard', time >= 29.15);
+        toggle('ep1', time >= 30.2);
+        toggle('ep2', time >= 30.9);
+        toggle('ep3', time >= 31.6);
+        if (playing && time >= 29.15) cue('s6a', () => playPop(520));
+        if (playing && time >= 30.2) cue('s6b', () => playPop(640));
+        if (playing && time >= 31.6) cue('s6c', () => playChime());
+      }
+
+      // Scene 7: 35.0 - 39.5s (Value & LGPD)
+      if (time >= 35.0 && time < 39.5) {
+        setActiveScene('s7');
+        toggle('s7Big', time >= 35.15);
+        toggle('s7Sub', time >= 35.45);
+        toggle('s7p1', time >= 36.1);
+        toggle('s7p2', time >= 36.8);
+        toggle('s7p3', time >= 37.5);
+        if (playing && time >= 35.15) cue('s7a', () => playChime());
+        if (playing && time >= 36.1) cue('s7b', () => playPop(600));
+        if (playing && time >= 36.8) cue('s7c', () => playPop(680));
+        if (playing && time >= 37.5) cue('s7d', () => playPop(760));
+      }
+
+      // Scene 8: 39.5 - 44.0s (Closing)
+      if (time >= 39.5) {
+        setActiveScene('s8');
+        toggle('s8Brand', time >= 39.6);
+        toggle('m1', time >= 40.0);
+        toggle('m2', time >= 40.35);
+        toggle('s8Slogan', time >= 40.9);
+        if (playing && time >= 40.0) cue('s8a', () => playChime());
+      }
+    }
+
+    function loop(ts) {
+      if (playing) {
+        if (lastTs !== null) {
+          t += (ts - lastTs) / 1000;
+          if (t >= DURATION) {
+            t = DURATION;
+            playing = false;
+            btnPlay.textContent = '▶ Reproduzir';
+            document.body.classList.remove('recording');
+          }
+        }
+        lastTs = ts;
+        render(t);
+      } else {
+        lastTs = null;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    function startPlayback(fromStart = false) {
+      ensureAudio();
+      if (fromStart || t >= DURATION - 0.1) {
+        t = 0;
+        firedCues.clear();
+        video.currentTime = 0;
+      }
+      playing = true;
+      btnPlay.textContent = '⏸ Pausar';
+      if (t < 7.4) video.play().catch(() => {});
+    }
+
+    btnPlay.onclick = () => {
+      if (playing) {
+        playing = false;
+        video.pause();
+        btnPlay.textContent = '▶ Reproduzir';
+      } else {
+        startPlayback(false);
+      }
+    };
+
+    document.getElementById('btnRestart').onclick = () => startPlayback(true);
+
+    scrubber.oninput = (e) => {
+      t = parseFloat(e.target.value);
+      firedCues.clear();
+      render(t);
+    };
+
+    btnSfx.onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      video.muted = !sfxEnabled;
+      btnSfx.textContent = sfxEnabled ? '🔊 SFX' : '🔇 Mudo';
+    };
+
+    document.getElementById('btnRecord').onclick = async () => {
+      document.body.classList.add('recording');
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen().catch(() => {});
+      }
+      setTimeout(() => startPlayback(true), 400);
+    };
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) document.body.classList.remove('recording');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); }
+      if (e.key.toLowerCase() === 'r') startPlayback(true);
+      if (e.key.toLowerCase() === 'f') document.getElementById('btnRecord').click();
+      if (e.key === 'Escape') document.body.classList.remove('recording');
+    });
+
+    render(0);
+  </script>
+</body>
+</html>

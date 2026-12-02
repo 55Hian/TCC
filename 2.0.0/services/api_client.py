@@ -14,5 +14,5 @@ def enviar_evento_camera(evento):
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(requisicao, timeout=4) as resposta:
+    with urllib.request.urlopen(requisicao, timeout=10) as resposta:
         return json.loads(resposta.read().decode("utf-8"))
